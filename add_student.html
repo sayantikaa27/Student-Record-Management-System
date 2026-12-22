@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student Record</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Add Student Record</h2>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Student Name</label>
+            <input type="text"
+                   name="student_name"
+                   placeholder="Enter student name"
+                   required>
+
+            <label>Register Number</label>
+            <input type="text"
+                   name="register_number"
+                   placeholder="Enter register number"
+                   required>
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter email address"
+                   required>
+
+            <label>Programme</label>
+            <input type="text"
+                   name="programme"
+                   placeholder="Enter programme"
+                   required>
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
